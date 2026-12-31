@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#376800">
+  <title>Mi Negocio — Tienda de Abarrotes</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/jpeg" href="/assets/mi_negocio_logo.jpg">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#376800',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#4E821C',
+            'light-on-primary-container': '#F9FFEC',
+            'light-secondary': '#904D00',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FE932C',
+            'light-on-secondary-container': '#663500',
+            'light-tertiary': '#006859',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#208271',
+            'light-on-tertiary-container': '#F4FFFA',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8FBEE',
+            'light-on-background': '#191D15',
+            'light-surface': '#F8FBEE',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F5E8',
+            'light-surface-container': '#EDEFE2',
+            'light-surface-container-high': '#E7E9DD',
+            'light-on-surface': '#191D15',
+            'light-on-surface-variant': '#42493A',
+            'light-outline': '#727A69',
+            'light-outline-variant': '#C2C9B6'
+          },
+          borderRadius: {
+            'sm': '6px', 'DEFAULT': '10px', 'md': '12px', 'lg': '16px', 'xl': '20px', 'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '12px',
+            'gutter-lg': '16px', 'gutter-xl': '24px', 'section': '28px', 'page-margin': '16px'
+          },
+          fontFamily: {
+            'display': ['"Mulish"', 'sans-serif'],
+            'headline': ['"Mulish"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '24px', fontWeight: '500' }],
+            'body-md': ['16px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-lg': ['20px', { lineHeight: '26px', fontWeight: '700' }],
+            'mono-md': ['15px', { lineHeight: '20px', fontWeight: '600' }]
+          },
+          transitionDuration: { 'tap-feedback': '90ms', 'panel-switch': '140ms' }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-4xl mx-auto bg-light-surface">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" data-nav="dashboard" class="flex items-center gap-gutter-md text-left">
+          <img
+            src="/assets/mi_negocio_logo.jpg"
+            alt="Logo Mi Negocio"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+            class="w-11 h-11 rounded-full object-cover border border-light-outline-variant"
+          >
+          <span hidden class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">storefront</span>
+          </span>
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface">Mi Negocio</h1>
+            <p class="font-body text-label-md text-light-on-surface-variant flex items-center gap-1.5">
+              <span id="header-date">Hoy</span>
+              <span id="sync-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] bg-light-surface-container text-light-tertiary font-semibold">En línea</span>
+            </p>
+          </div>
+        </button>
+
+        <button id="btn-venta-rapida" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-headline text-label-lg transition-transform duration-tap-feedback active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+          <span>Venta rápida</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic View Container -->
+    <main id="app-main" class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg"></main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-4xl mx-auto grid grid-cols-4" id="bottom-nav">
+        <button type="button" data-nav="dashboard" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs min-h-[64px] py-gutter-sm">
+          <span class="material-symbols-outlined text-[26px]">home</span>
+          <span class="text-label-md">Inicio</span>
+        </button>
+        <button type="button" data-nav="inventario" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs min-h-[64px] py-gutter-sm">
+          <span class="material-symbols-outlined text-[26px]">inventory_2</span>
+          <span class="text-label-md">Inventario</span>
+        </button>
+        <button type="button" data-nav="whatsapp" class="nav-tab relative flex flex-col items-center justify-center gap-gutter-xs min-h-[64px] py-gutter-sm">
+          <span class="material-symbols-outlined text-[26px]">chat</span>
+          <span class="text-label-md">WhatsApp</span>
+        </button>
+        <button type="button" data-nav="cuentas" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs min-h-[64px] py-gutter-sm">
+          <span class="material-symbols-outlined text-[26px]">receipt_long</span>
+          <span class="text-label-md">Cuentas</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Reusable Modal Layer -->
+  <div id="modal-root" hidden class="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-gutter-md"></div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" hidden class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#2E3229] text-[#EFF2E5] px-gutter-lg py-gutter-md rounded-full font-body text-label-md shadow-lg"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

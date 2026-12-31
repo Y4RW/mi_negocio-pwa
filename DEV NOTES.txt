@@ -1,0 +1,47 @@
+--------- DEV NOTES ---------
+
+Branching & Commits: Keep main always deployable. Build features on branches (git checkout -b feat/whatsapp-cart) and use Conventional Commits (feat:, fix:, style:, chore:).
+
+
+LIVE HTTPS WEBHOOK URL
+
+[https://mi-negocio_demo.supabase.co/functions/v1/whatsapp-webhook](https://mi-negocio_demo.supabase.co/functions/v1/whatsapp-webhook)
+
+
+
+mi-negocio-pwa/
+├── .gitignore
+├── .env.example
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── supabase/
+│   ├── migrations/
+│   │   └── 20261230000000_init_mi_negocio.sql
+│   └── functions/
+│       └── whatsapp-webhook/
+│           └── index.ts
+└── frontend/
+    ├── index.html
+    ├── manifest.json
+    ├── sw.js
+    ├── assets/
+    │   └── mi_negocio_logo.jpg
+    └── js/
+        ├── config.js          <-- New (Supabase URL + Anon Key)
+        ├── db.js              <-- Same IndexedDB wrapper
+        ├── api.js             <-- Replaced (Supabase RPC + Realtime)
+        ├── ui.js              <-- Same design system renderers
+        └── app.js             <-- 3-line addition for Realtime updates
+
+
+
+////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+
+
+
+
+supabase login
+supabase init
+supabase link --project-ref uyzcdkonagnvewbqbwba

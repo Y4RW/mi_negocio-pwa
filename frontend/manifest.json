@@ -1,0 +1,25 @@
+{
+  "name": "Mi Negocio — Tienda de Abarrotes",
+  "short_name": "Mi Negocio",
+  "description": "Control de ventas, inventario, pedidos WhatsApp y fiado para tiendas de abarrotes.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FBEE",
+  "theme_color": "#376800",
+  "icons": [
+    {
+      "src": "/assets/mi_negocio_logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/mi_negocio_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
